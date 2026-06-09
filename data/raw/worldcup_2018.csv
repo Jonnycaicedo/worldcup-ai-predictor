@@ -1,0 +1,65 @@
+year,date,team1,team2,score1,score2,stage
+2018,14 June 2018,Russia,Saudi Arabia,5,0,Group A
+2018,15 June 2018,Egypt,Uruguay,0,1,Group A
+2018,19 June 2018,Russia,Egypt,3,1,Group A
+2018,20 June 2018,Uruguay,Saudi Arabia,1,0,Group A
+2018,25 June 2018,Uruguay,Russia,3,0,Group A
+2018,25 June 2018,Saudi Arabia,Egypt,2,1,Group A
+2018,15 June 2018,Morocco,Iran,0,1,Group B
+2018,15 June 2018,Portugal,Spain,3,3,Group B
+2018,20 June 2018,Portugal,Morocco,1,0,Group B
+2018,20 June 2018,Iran,Spain,0,1,Group B
+2018,25 June 2018,Iran,Portugal,1,1,Group B
+2018,25 June 2018,Spain,Morocco,2,2,Group B
+2018,16 June 2018,France,Australia,2,1,Group C
+2018,16 June 2018,Peru,Denmark,0,1,Group C
+2018,21 June 2018,Denmark,Australia,1,1,Group C
+2018,21 June 2018,France,Peru,1,0,Group C
+2018,26 June 2018,Denmark,France,0,0,Group C
+2018,26 June 2018,Australia,Peru,0,2,Group C
+2018,16 June 2018,Argentina,Iceland,1,1,Group D
+2018,16 June 2018,Croatia,Nigeria,2,0,Group D
+2018,21 June 2018,Argentina,Croatia,0,3,Group D
+2018,22 June 2018,Nigeria,Iceland,2,0,Group D
+2018,26 June 2018,Nigeria,Argentina,1,2,Group D
+2018,26 June 2018,Iceland,Croatia,1,2,Group D
+2018,17 June 2018,Costa Rica,Serbia,0,1,Group E
+2018,17 June 2018,Brazil,Switzerland,1,1,Group E
+2018,22 June 2018,Brazil,Costa Rica,2,0,Group E
+2018,22 June 2018,Serbia,Switzerland,1,2,Group E
+2018,27 June 2018,Serbia,Brazil,0,2,Group E
+2018,27 June 2018,Switzerland,Costa Rica,2,2,Group E
+2018,17 June 2018,Germany,Mexico,0,1,Group F
+2018,18 June 2018,Sweden,South Korea,1,0,Group F
+2018,23 June 2018,South Korea,Mexico,1,2,Group F
+2018,23 June 2018,Germany,Sweden,2,1,Group F
+2018,27 June 2018,South Korea,Germany,2,0,Group F
+2018,27 June 2018,Mexico,Sweden,0,3,Group F
+2018,18 June 2018,Belgium,Panama,3,0,Group G
+2018,18 June 2018,Tunisia,England,1,2,Group G
+2018,23 June 2018,Belgium,Tunisia,5,2,Group G
+2018,24 June 2018,England,Panama,6,1,Group G
+2018,28 June 2018,England,Belgium,0,1,Group G
+2018,28 June 2018,Panama,Tunisia,1,2,Group G
+2018,19 June 2018,Colombia,Japan,1,2,Group H
+2018,19 June 2018,Poland,Senegal,1,2,Group H
+2018,24 June 2018,Japan,Senegal,2,2,Group H
+2018,24 June 2018,Poland,Colombia,0,3,Group H
+2018,28 June 2018,Japan,Poland,0,1,Group H
+2018,28 June 2018,Senegal,Colombia,0,1,Group H
+2018,,Uruguay,Portugal,2,1,Round of 16
+2018,,France,Argentina,4,3,Round of 16
+2018,,Brazil,Mexico,2,0,Round of 16
+2018,,Belgium,Japan,3,2,Round of 16
+2018,,Spain,Russia,1,1,Round of 16
+2018,,Croatia,Denmark,1,1,Round of 16
+2018,,Sweden,Switzerland,1,0,Round of 16
+2018,,Colombia,England,1,1,Round of 16
+2018,,Uruguay,France,0,2,Quarter-finals
+2018,,Brazil,Belgium,1,2,Quarter-finals
+2018,,Russia,Croatia,2,2,Quarter-finals
+2018,,Sweden,England,0,2,Quarter-finals
+2018,,France,Belgium,1,0,Semi-finals
+2018,,Croatia,England,2,1,Semi-finals
+2018,,France,Croatia,4,2,Final
+2018,,Belgium,England,2,0,Third place

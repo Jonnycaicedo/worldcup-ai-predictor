@@ -1,0 +1,65 @@
+year,date,team1,team2,score1,score2,stage
+2014,12 June 2014,Brazil,Croatia,3,1,Group A
+2014,13 June 2014,Mexico,Cameroon,1,0,Group A
+2014,17 June 2014,Brazil,Mexico,0,0,Group A
+2014,18 June 2014,Cameroon,Croatia,0,4,Group A
+2014,23 June 2014,Cameroon,Brazil,1,4,Group A
+2014,23 June 2014,Croatia,Mexico,1,3,Group A
+2014,13 June 2014,Spain,Netherlands,1,5,Group B
+2014,13 June 2014,Chile,Australia,3,1,Group B
+2014,18 June 2014,Australia,Netherlands,2,3,Group B
+2014,18 June 2014,Spain,Chile,0,2,Group B
+2014,23 June 2014,Australia,Spain,0,3,Group B
+2014,23 June 2014,Netherlands,Chile,2,0,Group B
+2014,14 June 2014,Colombia,Greece,3,0,Group C
+2014,14 June 2014,Ivory Coast,Japan,2,1,Group C
+2014,19 June 2014,Colombia,Ivory Coast,2,1,Group C
+2014,19 June 2014,Japan,Greece,0,0,Group C
+2014,24 June 2014,Japan,Colombia,1,4,Group C
+2014,24 June 2014,Greece,Ivory Coast,2,1,Group C
+2014,14 June 2014,Uruguay,Costa Rica,1,3,Group D
+2014,14 June 2014,England,Italy,1,2,Group D
+2014,19 June 2014,Uruguay,England,2,1,Group D
+2014,20 June 2014,Italy,Costa Rica,0,1,Group D
+2014,24 June 2014,Italy,Uruguay,0,1,Group D
+2014,24 June 2014,Costa Rica,England,0,0,Group D
+2014,15 June 2014,Switzerland,Ecuador,2,1,Group E
+2014,15 June 2014,France,Honduras,3,0,Group E
+2014,20 June 2014,Switzerland,France,2,5,Group E
+2014,20 June 2014,Honduras,Ecuador,1,2,Group E
+2014,25 June 2014,Honduras,Switzerland,0,3,Group E
+2014,25 June 2014,Ecuador,France,0,0,Group E
+2014,15 June 2014,Argentina,Bosnia and Herzegovina,2,1,Group F
+2014,16 June 2014,Iran,Nigeria,0,0,Group F
+2014,21 June 2014,Argentina,Iran,1,0,Group F
+2014,21 June 2014,Nigeria,Bosnia and Herzegovina,1,0,Group F
+2014,25 June 2014,Nigeria,Argentina,2,3,Group F
+2014,25 June 2014,Bosnia and Herzegovina,Iran,3,1,Group F
+2014,16 June 2014,Germany,Portugal,4,0,Group G
+2014,16 June 2014,Ghana,United States,1,2,Group G
+2014,21 June 2014,Germany,Ghana,2,2,Group G
+2014,22 June 2014,United States,Portugal,2,2,Group G
+2014,26 June 2014,United States,Germany,0,1,Group G
+2014,26 June 2014,Portugal,Ghana,2,1,Group G
+2014,17 June 2014,Belgium,Algeria,2,1,Group H
+2014,17 June 2014,Russia,South Korea,1,1,Group H
+2014,22 June 2014,Belgium,Russia,1,0,Group H
+2014,22 June 2014,South Korea,Algeria,2,4,Group H
+2014,26 June 2014,South Korea,Belgium,0,1,Group H
+2014,26 June 2014,Algeria,Russia,1,1,Group H
+2014,,Brazil,Chile,1,1,Round of 16
+2014,,Colombia,Uruguay,2,0,Round of 16
+2014,,France,Nigeria,2,0,Round of 16
+2014,,Germany,Algeria,2,1,Round of 16
+2014,,Netherlands,Mexico,2,1,Round of 16
+2014,,Costa Rica,Greece,1,1,Round of 16
+2014,,Argentina,Switzerland,1,0,Round of 16
+2014,,Belgium,United States,2,1,Round of 16
+2014,,Brazil,Colombia,2,1,Quarter-finals
+2014,,France,Germany,0,1,Quarter-finals
+2014,,Netherlands,Costa Rica,0,0,Quarter-finals
+2014,,Argentina,Belgium,1,0,Quarter-finals
+2014,,Brazil,Germany,1,7,Semi-finals
+2014,,Netherlands,Argentina,0,0,Semi-finals
+2014,,Germany,Argentina,1,0,Final
+2014,,Brazil,Netherlands,0,3,Third place

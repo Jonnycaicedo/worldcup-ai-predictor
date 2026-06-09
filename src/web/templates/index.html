@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Cup Predictor</title>
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: #f0f2f5; color: #1a1a2e; line-height: 1.5;
+}
+.container { max-width: 960px; margin: 0 auto; padding: 16px; }
+header {
+  text-align: center; padding: 24px 0 16px;
+}
+header h1 { font-size: 1.6rem; font-weight: 700; color: #1a1a2e; }
+header p { font-size: 0.9rem; color: #555; }
+.card {
+  background: #fff; border-radius: 10px; padding: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 16px;
+}
+.card h2 { font-size: 1.1rem; margin-bottom: 12px; color: #333; }
+.controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+.control-group { flex: 1; min-width: 140px; }
+.control-group label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; color: #555; }
+.control-group select, .control-group button {
+  width: 100%; padding: 10px 12px; border-radius: 6px; font-size: 0.95rem; border: 1px solid #ccc;
+}
+.control-group select { background: #fff; }
+.btn {
+  background: #2563eb; color: #fff; border: none; cursor: pointer; font-weight: 600;
+  transition: background 0.2s; min-width: 100px;
+}
+.btn:hover { background: #1d4ed8; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+#chart { width: 100%; height: 320px; }
+.h2h-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.h2h-table th { background: #f0f2f5; text-align: left; padding: 8px 10px; font-weight: 600; color: #555; }
+.h2h-table td { padding: 8px 10px; border-top: 1px solid #eee; }
+.h2h-table tr:hover td { background: #f8f9fa; }
+.empty-state { text-align: center; padding: 24px; color: #888; font-style: italic; }
+.sim-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 12px;
+}
+.sim-grid select { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #ccc; }
+.group-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.group-table th { background: #f0f2f5; text-align: left; padding: 6px 8px; font-weight: 600; color: #555; }
+.group-table td { padding: 6px 8px; border-top: 1px solid #eee; }
+.group-table .rank { width: 28px; text-align: center; font-weight: 600; color: #888; }
+.group-table .pts { font-weight: 700; }
+@media (max-width: 600px) {
+  header h1 { font-size: 1.3rem; }
+  .card { padding: 14px; }
+  .controls { flex-direction: column; }
+  .control-group { min-width: 100%; }
+  .btn { min-width: 100%; }
+  #chart { height: 260px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>World Cup Predictor</h1>
+    <p>Predict match outcomes with an ensemble of Random Forest &amp; XGBoost</p>
+  </header>
+
+  <div class="card">
+    <h2>Predict a Match</h2>
+    <div class="controls">
+      <div class="control-group">
+        <label for="team1">Team 1</label>
+        <select id="team1"></select>
+      </div>
+      <div class="control-group">
+        <label for="team2">Team 2</label>
+        <select id="team2"></select>
+      </div>
+      <div class="control-group">
+        <label>&nbsp;</label>
+        <button class="btn" id="predictBtn" disabled>Predict</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div id="chart"></div>
+  </div>
+
+  <div class="card">
+    <h2>Head to Head</h2>
+    <div id="h2h"><div class="empty-state">Select two teams to see head-to-head results</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Simulate Group</h2>
+    <p style="font-size:0.85rem;color:#666;margin-bottom:10px;">Pick 4 teams to simulate a round-robin group stage</p>
+    <div class="sim-grid">
+      <select class="sim-team" data-idx="0"></select>
+      <select class="sim-team" data-idx="1"></select>
+      <select class="sim-team" data-idx="2"></select>
+      <select class="sim-team" data-idx="3"></select>
+    </div>
+    <button class="btn" id="simBtn" style="width:auto;min-width:0;padding:8px 20px;" disabled>Simulate</button>
+    <div id="simResult" style="margin-top:12px;"></div>
+  </div>
+</div>
+
+<script>
+const TEAMS = {{ teams_json|safe }};
+
+function populateSelects() {
+  const selects = document.querySelectorAll("#team1, #team2, .sim-team");
+  selects.forEach(sel => {
+    sel.innerHTML = '<option value="">Select team</option>' +
+      TEAMS.map(t => `<option value="${t}">${t}</option>`).join("");
+  });
+}
+
+function getSelected() {
+  return { team1: document.getElementById("team1").value, team2: document.getElementById("team2").value };
+}
+
+function checkPredictEnabled() {
+  const { team1, team2 } = getSelected();
+  document.getElementById("predictBtn").disabled = !team1 || !team2 || team1 === team2;
+}
+
+document.getElementById("team1").addEventListener("change", checkPredictEnabled);
+document.getElementById("team2").addEventListener("change", checkPredictEnabled);
+
+function drawChart(probs) {
+  const data = [{
+    x: ["Win", "Draw", "Loss"],
+    y: [probs.win, probs.draw, probs.loss],
+    type: "bar",
+    marker: { color: ["#22c55e", "#eab308", "#ef4444"] },
+    text: [probs.win.toFixed(3), probs.draw.toFixed(3), probs.loss.toFixed(3)],
+    textposition: "outside",
+  }];
+  const layout = {
+    title: { text: "Prediction Probabilities", font: { size: 14 } },
+    yaxis: { title: "Probability", range: [0, 1], tickformat: ".0%" },
+    xaxis: { title: "Outcome" },
+    margin: { t: 36, b: 30, l: 50, r: 16 },
+    paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+    font: { family: "-apple-system, BlinkMacSystemFont, sans-serif" },
+    height: 320,
+  };
+  Plotly.newPlot("chart", data, layout, { responsive: true, displayModeBar: false });
+}
+
+document.getElementById("predictBtn").addEventListener("click", async () => {
+  const { team1, team2 } = getSelected();
+  if (!team1 || !team2) return;
+  const btn = document.getElementById("predictBtn");
+  btn.disabled = true; btn.textContent = "Predicting...";
+  try {
+    const resp = await fetch("/predict", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ team1, team2 }),
+    });
+    if (!resp.ok) throw new Error((await resp.json()).error || "Prediction failed");
+    const probs = await resp.json();
+    drawChart(probs);
+  } catch (e) {
+    document.getElementById("chart").innerHTML =
+      `<div class="empty-state">Error: ${e.message}</div>`;
+  } finally {
+    btn.disabled = false; btn.textContent = "Predict";
+  }
+});
+
+async function loadH2H() {
+  const { team1, team2 } = getSelected();
+  const el = document.getElementById("h2h");
+  if (!team1 || !team2 || team1 === team2) {
+    el.innerHTML = '<div class="empty-state">Select two teams to see head-to-head results</div>';
+    return;
+  }
+  try {
+    const resp = await fetch(`/h2h?team1=${encodeURIComponent(team1)}&team2=${encodeURIComponent(team2)}`);
+    const matches = await resp.json();
+    if (!matches.length) {
+      el.innerHTML = '<div class="empty-state">No head-to-head matches found</div>';
+      return;
+    }
+    let html = '<table class="h2h-table"><thead><tr><th>Year</th><th>Stage</th><th>Team 1</th><th>Score</th><th>Team 2</th></tr></thead><tbody>';
+    for (const m of matches) {
+      html += `<tr><td>${m.year}</td><td>${m.stage}</td><td>${m.team1}</td><td>${m.score1}-${m.score2}</td><td>${m.team2}</td></tr>`;
+    }
+    html += '</tbody></table>';
+    el.innerHTML = html;
+  } catch (e) {
+    el.innerHTML = `<div class="empty-state">Failed to load H2H: ${e.message}</div>`;
+  }
+}
+
+document.getElementById("team1").addEventListener("change", loadH2H);
+document.getElementById("team2").addEventListener("change", loadH2H);
+
+function checkSimEnabled() {
+  const vals = [...document.querySelectorAll(".sim-team")].map(s => s.value);
+  const unique = new Set(vals);
+  document.getElementById("simBtn").disabled = vals.some(v => !v) || unique.size !== 4;
+}
+
+document.querySelectorAll(".sim-team").forEach(s => s.addEventListener("change", checkSimEnabled));
+
+document.getElementById("simBtn").addEventListener("click", async () => {
+  const teams = [...document.querySelectorAll(".sim-team")].map(s => s.value);
+  const btn = document.getElementById("simBtn");
+  btn.disabled = true; btn.textContent = "Simulating...";
+  const el = document.getElementById("simResult");
+  try {
+    const results = [];
+    for (let i = 0; i < 4; i++) {
+      for (let j = i + 1; j < 4; j++) {
+        const resp = await fetch("/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ team1: teams[i], team2: teams[j] }),
+        });
+        const probs = await resp.json();
+        let outcome;
+        if (probs.win >= probs.draw && probs.win >= probs.loss) outcome = "win";
+        else if (probs.draw >= probs.loss) outcome = "draw";
+        else outcome = "loss";
+        results.push({ t1: teams[i], t2: teams[j], probs, outcome });
+      }
+    }
+    const points = {};
+    for (const t of teams) points[t] = { pts: 0, gf: 0, ga: 0, w: 0, d: 0, l: 0 };
+    for (const r of results) {
+      let s1, s2;
+      if (r.outcome === "win") { s1 = 2; s2 = 0; }
+      else if (r.outcome === "draw") { s1 = 1; s2 = 1; }
+      else { s1 = 0; s2 = 2; }
+      points[r.t1].gf += s1; points[r.t1].ga += s2;
+      points[r.t2].gf += s2; points[r.t2].ga += s1;
+      if (r.outcome === "win") { points[r.t1].pts += 3; points[r.t1].w++; points[r.t2].l++; }
+      else if (r.outcome === "draw") { points[r.t1].pts += 1; points[r.t2].pts += 1; points[r.t1].d++; points[r.t2].d++; }
+      else { points[r.t2].pts += 3; points[r.t2].w++; points[r.t1].l++; }
+    }
+    const sorted = teams.slice().sort((a, b) => {
+      if (points[b].pts !== points[a].pts) return points[b].pts - points[a].pts;
+      const gdA = points[a].gf - points[a].ga, gdB = points[b].gf - points[b].ga;
+      if (gdB !== gdA) return gdB - gdA;
+      return points[b].gf - points[a].gf;
+    });
+    let html = '<table class="group-table"><thead><tr><th class="rank">#</th><th>Team</th><th>Pts</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th></tr></thead><tbody>';
+    for (let i = 0; i < sorted.length; i++) {
+      const t = sorted[i], p = points[t];
+      const gd = p.gf - p.ga;
+      html += `<tr><td class="rank">${i + 1}</td><td>${t}</td><td class="pts">${p.pts}</td><td>${p.w}</td><td>${p.d}</td><td>${p.l}</td><td>${p.gf}</td><td>${p.ga}</td><td>${gd > 0 ? '+' : ''}${gd}</td></tr>`;
+    }
+    html += '</tbody></table>';
+
+    let matchesHtml = '';
+    for (const r of results) {
+      const p = r.probs;
+      matchesHtml += `<div style="font-size:0.85rem;padding:4px 0;border-bottom:1px solid #f0f0f0;">
+        <strong>${r.t1}</strong> vs <strong>${r.t2}</strong> &mdash;
+        W: ${(p.win * 100).toFixed(0)}% | D: ${(p.draw * 100).toFixed(0)}% | L: ${(p.loss * 100).toFixed(0)}%
+      </div>`;
+    }
+
+    el.innerHTML = html + '<h3 style="margin-top:14px;font-size:1rem;">Match Predictions</h3>' + matchesHtml;
+  } catch (e) {
+    el.innerHTML = `<div class="empty-state">Simulation failed: ${e.message}</div>`;
+  } finally {
+    btn.disabled = false; btn.textContent = "Simulate";
+  }
+});
+
+populateSelects();
+checkPredictEnabled();
+checkSimEnabled();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+xgboost
+scikit-learn
+pandas
+numpy
+flask
+beautifulsoup4
+requests
+lxml
+plotly
+pytest
+pytest-cov
+python-dotenv
